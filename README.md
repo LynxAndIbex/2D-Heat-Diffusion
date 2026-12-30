@@ -3,7 +3,7 @@
 
 ### Purpose
 
-This project was developed to track benchmarks to validate FPGA acceleration. I'm currently using an AWS FPGA (f2 instance). This specific project is a heat diffusion model. 
+This project was developed to track benchmarks to validate FPGA acceleration. I'm currently using an AWS FPGA (EC2 F2). This specific project is a heat diffusion model. 
 
 Current benchmark metrics are `unavailable; untested`
 
@@ -17,7 +17,7 @@ The heat diffusion model currently uses a temperature calculation modeled by:
 `Temperature = 0.5 x Tc + 0.125 x (Tn + Ts + Te + Tw)`
 where Tc is the center temperature, Tn is the north temperature, Ts the south, Te the east, and Tw the west.
 
-Currently the program swaps grids and is written in C++. Swapping has a time complexity of O(n). We will measure `ms` delay once more tests are available. The timestamps help us calculate metrics. 
+Currently the program swaps grids and is written in C++. Swapping has a time complexity of O(n). We will measure execution time `ms` once more tests are available. The timestamps help us calculate metrics. 
 
 
 ### Deployment

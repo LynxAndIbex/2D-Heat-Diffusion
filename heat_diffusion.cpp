@@ -19,6 +19,7 @@ int main () {
     grid[center_row * cols + center_col] = 100.0f;
 
     //cell declarations
+    auto start = std::chrono::steady_clock::now();
     for (int t = 0; t < timesteps; t++){
         for (int row = 1; row < rows - 1; row++){
             for (int col = 1; col < cols - 1; col++){
