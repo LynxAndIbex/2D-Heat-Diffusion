@@ -7,9 +7,9 @@
 int main () {
     std::cout << "Ananta Thermal Simulation" << std::endl;
 
-    const int rows = 5;
-    const int cols = 5;
-    const int timesteps = 10;
+    const int rows = 4096;
+    const int cols = 4096;
+    const int timesteps = 1000;
     std::vector<float>  grid(rows * cols, 0.0f);
 
     std::vector<float>  next_grid(rows * cols, 0.0f);
@@ -42,15 +42,22 @@ int main () {
         }
         grid.swap(next_grid);
     }
+    auto end = std::chrono::steady_clock::now();
+
+    std::chrono::duration<double> elapsed = end - start;
+    std::cout << "Runtime: " << elapsed.count() << " seconds" << std::endl;
 
 
+
+    std::cout << "Center temperature: " << grid[center_row * cols + center_col] << std::endl;
+/*
     for (int row = 0; row < rows; row++){
         for (int col = 0; col < cols; col++){
             std::cout << grid[row*cols + col] << " ";
         }
         std::cout << std::endl;
     }
-
+*/
     return 0;
 }
 
